@@ -1,43 +1,45 @@
+import { lazy, Suspense } from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
 import { ProtectedRoute } from "./components/auth/ProtectedRoute";
 import { OnboardingRoute } from "./components/auth/OnboardingRoute";
 import { DashboardLayout } from "./components/dashboard/DashboardLayout";
 import { SignUpPage } from "./pages/SignUpPage";
-import { SellerHomePage } from "./pages/SellerHomePage";
-import { DashboardPage } from "./pages/DashboardPage";
 import { OnboardingPage } from "./pages/OnboardingPage";
-import { CreateOrderPage } from "./pages/CreateOrderPage";
-import { ShipDraftsPage } from "./pages/ShipDraftsPage";
-import { OrdersPage } from "./pages/OrdersPage";
-import BulkB2CPage from "./pages/BulkUpload/BulkB2CPage";
-import BulkB2BPage from "./pages/BulkUpload/BulkB2BPage";
-import { OrderDetailPage } from "./pages/OrderDetailPage";
-import { SettingsPage } from "./pages/settings/SettingsPage";
-import PickupAddressesPage from "./pages/settings/pickup-addresses";
-import LabelConfigurationPage from "./pages/settings/label-configuration";
-import KycPage from "./pages/settings/kyc";
-import CompanyProfilePage from "./pages/settings/company-profile";
-import BankDetailsPage from "./pages/settings/bank-details";
-import BillingPreferencesPage from "./pages/settings/billing-preferences";
-import UserManagementPage from "./pages/settings/user-management";
-import ApiIntegrationPage from "./pages/settings/api-integration";
-import ManageChannelsPage from "./pages/settings/manage-channels";
-import ChangePasswordPage from "./pages/settings/change-password";
-import { WalletPage } from "./pages/WalletPage";
-import { NdrPage } from "./pages/NdrPage";
-import { RtoPage } from "./pages/RtoPage";
-import { CodRemittancePage } from "./pages/CodRemittancePage";
-import { BillingInvoicesPage } from "./pages/BillingInvoicesPage";
-import { RateCardPage } from "./pages/tools/RateCardPage";
-import { RateCalculatorPage as SellerRateCalculatorPage } from "./pages/tools/RateCalculatorPage";
-import { OrderTrackingPage } from "./pages/tools/OrderTrackingPage";
-import { ReportsPage } from "./pages/ReportsPage";
-import { NotificationsPage } from "./pages/NotificationsPage";
-import NotificationPreferencesPage from "./pages/settings/notifications";
-import { SupportListPage } from "./pages/support/SupportListPage";
-import { SupportDetailPage } from "./pages/support/SupportDetailPage";
+const SellerHomePage = lazy(() => import("./pages/SellerHomePage").then((m) => ({ default: m.SellerHomePage })));
+const DashboardPage = lazy(() => import("./pages/DashboardPage").then((m) => ({ default: m.DashboardPage })));
+const CreateOrderPage = lazy(() => import("./pages/CreateOrderPage").then((m) => ({ default: m.CreateOrderPage })));
+const ShipDraftsPage = lazy(() => import("./pages/ShipDraftsPage").then((m) => ({ default: m.ShipDraftsPage })));
+const OrdersPage = lazy(() => import("./pages/OrdersPage").then((m) => ({ default: m.OrdersPage })));
+const BulkB2CPage = lazy(() => import("./pages/BulkUpload/BulkB2CPage"));
+const BulkB2BPage = lazy(() => import("./pages/BulkUpload/BulkB2BPage"));
+const OrderDetailPage = lazy(() => import("./pages/OrderDetailPage").then((m) => ({ default: m.OrderDetailPage })));
+const SettingsPage = lazy(() => import("./pages/settings/SettingsPage").then((m) => ({ default: m.SettingsPage })));
+const PickupAddressesPage = lazy(() => import("./pages/settings/pickup-addresses"));
+const LabelConfigurationPage = lazy(() => import("./pages/settings/label-configuration"));
+const KycPage = lazy(() => import("./pages/settings/kyc"));
+const CompanyProfilePage = lazy(() => import("./pages/settings/company-profile"));
+const BankDetailsPage = lazy(() => import("./pages/settings/bank-details"));
+const BillingPreferencesPage = lazy(() => import("./pages/settings/billing-preferences"));
+const UserManagementPage = lazy(() => import("./pages/settings/user-management"));
+const ApiIntegrationPage = lazy(() => import("./pages/settings/api-integration"));
+const ManageChannelsPage = lazy(() => import("./pages/settings/manage-channels"));
+const ChangePasswordPage = lazy(() => import("./pages/settings/change-password"));
+const WalletPage = lazy(() => import("./pages/WalletPage").then((m) => ({ default: m.WalletPage })));
+const NdrPage = lazy(() => import("./pages/NdrPage").then((m) => ({ default: m.NdrPage })));
+const RtoPage = lazy(() => import("./pages/RtoPage").then((m) => ({ default: m.RtoPage })));
+const CodRemittancePage = lazy(() => import("./pages/CodRemittancePage").then((m) => ({ default: m.CodRemittancePage })));
+const BillingInvoicesPage = lazy(() => import("./pages/BillingInvoicesPage").then((m) => ({ default: m.BillingInvoicesPage })));
+const RateCardPage = lazy(() => import("./pages/tools/RateCardPage").then((m) => ({ default: m.RateCardPage })));
+const SellerRateCalculatorPage = lazy(() => import("./pages/tools/RateCalculatorPage").then((m) => ({ default: m.RateCalculatorPage })));
+const OrderTrackingPage = lazy(() => import("./pages/tools/OrderTrackingPage").then((m) => ({ default: m.OrderTrackingPage })));
+const ReportsPage = lazy(() => import("./pages/ReportsPage").then((m) => ({ default: m.ReportsPage })));
+const NotificationsPage = lazy(() => import("./pages/NotificationsPage").then((m) => ({ default: m.NotificationsPage })));
+const NotificationPreferencesPage = lazy(() => import("./pages/settings/notifications"));
+const SupportListPage = lazy(() => import("./pages/support/SupportListPage").then((m) => ({ default: m.SupportListPage })));
+const SupportDetailPage = lazy(() => import("./pages/support/SupportDetailPage").then((m) => ({ default: m.SupportDetailPage })));
 function App() {
-  return (
+  return <Suspense fallback={<div className="flex min-h-screen items-center justify-center bg-background text-sm text-muted">Loading workspace…</div>}>
+    (
     <Routes>
       {/* Auth */}
       <Route path="/signup" element={<SignUpPage />} />
@@ -104,7 +106,8 @@ function App() {
         <Route path="/support/:id" element={<SupportDetailPage />} />
       </Route>
     </Routes>
-  );
+    )
+  </Suspense>;
 }
 
 function ComingSoon({ title }: { title: string }) {
