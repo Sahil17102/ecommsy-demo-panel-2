@@ -45,7 +45,7 @@ export const shopifyApi = {
 };
 
 export const apiKeyApi = {
-  // View-only — the account's single key is issued by Shiproxx (admin).
+  // View-only — the account's single key is issued by Searchcraft (admin).
   get: async (): Promise<MyApiKeyResponse> => {
     const { data } = await api.get("/api-keys");
     return data;

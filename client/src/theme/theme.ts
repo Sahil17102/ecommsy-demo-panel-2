@@ -2,7 +2,7 @@
  * Single source of truth for app theme.
  * No hardcoded colors elsewhere — use these tokens or CSS vars derived from them.
  *
- * Palette sampled directly from the Shiproxx brand (the speeding truck):
+ * Palette sampled directly from the Searchcraft brand (the speeding truck):
  *   primary = Cobalt Blue   (#2F63EF)  — trust + tech ("brand")
  *   accent  = Flame Orange  (#FB5A1F)  — the speed trail ("flame")
  * Font: Inter (body) + Sora (display)

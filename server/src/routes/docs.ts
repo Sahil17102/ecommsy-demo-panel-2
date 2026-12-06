@@ -36,7 +36,7 @@ router.get("/", (req: Request, res: Response) => {
 <html>
   <head>
     <meta charset="utf-8" />
-    <title>Shiproxx API Reference</title>
+    <title>Searchcraft API Reference</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="data:," />
     <style>body { margin: 0; padding: 0; }</style>

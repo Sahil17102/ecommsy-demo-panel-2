@@ -122,7 +122,7 @@ export function UserApiKeyTab({ userId, ownerName }: UserApiKeyTabProps) {
           <h3 className="text-base font-semibold text-foreground">API Key</h3>
           <p className="text-xs text-muted mt-0.5">
             One API key per account for{" "}
-            <span className="font-medium">{ownerName}</span>. Issued by Shiproxx — the seller can
+            <span className="font-medium">{ownerName}</span>. Issued by Searchcraft — the seller can
             only view it.
           </p>
         </div>

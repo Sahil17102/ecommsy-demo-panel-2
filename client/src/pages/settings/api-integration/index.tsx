@@ -63,7 +63,7 @@ export default function ApiIntegrationPage() {
           <div>
             <h2 className="text-xl font-bold text-foreground">API Integration</h2>
             <p className="text-xs text-muted">
-              View your API key and subscribe to webhooks to integrate Shiproxx with your systems.
+              View your API key and subscribe to webhooks to integrate Searchcraft with your systems.
             </p>
           </div>
         </div>
@@ -121,7 +121,7 @@ function ShopifySection() {
   };
 
   const remove = async () => {
-    if (!window.confirm("Disconnect this Shopify store? Imported Shipzee orders will be kept.")) return;
+    if (!window.confirm("Disconnect this Shopify store? Imported Searchcraft orders will be kept.")) return;
     try {
       await disconnect.mutateAsync();
       toast.success("Shopify disconnected");
@@ -149,7 +149,7 @@ function ShopifySection() {
           <div className="rounded-lg bg-primary/[0.05] p-3 text-xs text-muted">
             In Shopify Admin, create a custom app and enable <b>read_orders</b> plus
             <b> write_merchant_managed_fulfillment_orders</b>. Install it, then paste the credentials below.
-            Shipzee verifies them immediately and registers order webhooks automatically.
+            Searchcraft verifies them immediately and registers order webhooks automatically.
           </div>
           <label className="block">
             <span className="mb-1 block text-xs font-medium text-foreground">Shop domain</span>
@@ -262,7 +262,7 @@ function ApiKeysSection() {
           </div>
           <p className="mt-3 flex items-start gap-1.5 text-xs text-muted">
             <KeyRound className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" />
-            Issued by Shiproxx — contact your account manager to rotate this key.
+            Issued by Searchcraft — contact your account manager to rotate this key.
           </p>
         </div>
       )}
@@ -584,7 +584,7 @@ function WebhookForm({
             value={url}
             onChange={(e) => setUrl(e.target.value)}
             className={inputClass}
-            placeholder="https://example.com/webhooks/shipzee"
+            placeholder="https://example.com/webhooks/searchcraft"
           />
         </label>
         <label className="block">

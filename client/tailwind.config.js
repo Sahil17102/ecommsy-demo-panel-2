@@ -13,7 +13,7 @@ export default {
     },
     extend: {
       colors: {
-        // ── Shiproxx landing design tokens (fixed scale, light-only marketing site) ──
+        // ── Searchcraft landing design tokens (fixed scale, light-only marketing site) ──
         brand: {
           DEFAULT: "#2f63ef",
           50: "#eef4ff", 100: "#d9e6ff", 200: "#bcd2ff", 300: "#8eb2ff",
@@ -31,7 +31,7 @@ export default {
         canvas: "#ffffff",
         surface: { DEFAULT: "#f6f8ff", 2: "#eef2fc" },
         line: "#e6ebf7",
-        // ── Shiproxx app semantic tokens (theme-reactive via CSS vars) ──
+        // ── Searchcraft app semantic tokens (theme-reactive via CSS vars) ──
         primary: {
           DEFAULT: "var(--color-primary)",
           hover: "var(--color-primary-hover)",

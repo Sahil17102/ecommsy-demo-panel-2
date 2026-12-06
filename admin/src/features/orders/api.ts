@@ -20,7 +20,7 @@ export interface OrderFiltersParams {
   paymentType?: string;
   serviceProvider?: string;
   userId?: string;
-  /** Inclusive order-created date window in the Shiproxx (IST) calendar. */
+  /** Inclusive order-created date window in the Searchcraft (IST) calendar. */
   dateFrom?: string;
   dateTo?: string;
   page?: number;

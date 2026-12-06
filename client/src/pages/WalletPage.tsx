@@ -118,7 +118,7 @@ export function WalletPage() {
         amount: order.amount * 100,
         currency: order.currency,
         order_id: order.orderId,
-        name: "Shiproxx",
+        name: "Searchcraft",
         description: `Wallet Recharge - ${formatCurrency(order.amount)}`,
         prefill: {
           name: user?.name ?? "",

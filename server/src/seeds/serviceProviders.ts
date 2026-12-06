@@ -240,7 +240,7 @@ const serviceProviders = [
     credentials: {
       b2c: {
         fields: SHIPEX_B2C_FIELDS,
-        description: "Shiproxx authentication uses the account email and password to generate a Bearer token.",
+        description: "Searchcraft authentication uses the account email and password to generate a Bearer token.",
         values: {},
       },
       b2b: {

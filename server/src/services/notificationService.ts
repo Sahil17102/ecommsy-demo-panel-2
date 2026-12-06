@@ -57,10 +57,10 @@ export async function notify(input: NotifyInput): Promise<EventChannel[]> {
 
   // Global template variables — available to every event template so copy
   // and redirect links stay in sync with deployment config.
-  const BRAND = "Shiproxx";
-  const APP_URL = process.env.CLIENT_URL ?? "https://app.shipzee.tech";
-  const ADMIN_URL = process.env.ADMIN_URL ?? "https://admin.shipzee.tech";
-  const SUPPORT_EMAIL = process.env.SUPPORT_EMAIL ?? "support@shipzee.tech";
+  const BRAND = "Searchcraft";
+  const APP_URL = process.env.CLIENT_URL ?? "https://searchcraftdigital.com";
+  const ADMIN_URL = process.env.ADMIN_URL ?? "https://admin.searchcraftdigital.com";
+  const SUPPORT_EMAIL = process.env.SUPPORT_EMAIL ?? "support@searchcraftdigital.com";
 
   const mergedData = {
     name: user?.name ?? "there",

@@ -398,7 +398,7 @@ export function OrderDetailPage() {
                   Courier Partner
                 </p>
                 <p className="text-[13px] font-bold text-primary capitalize">
-                  {order.courierName || "Shiproxx Courier"}
+                  {order.courierName || "Searchcraft Courier"}
                 </p>
               </div>
             </div>

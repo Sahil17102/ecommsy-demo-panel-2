@@ -190,7 +190,7 @@ export class ShipmaxxProvider extends BaseProvider {
           method: "POST",
           url: externalUrls.shipmaxx.createWarehouse,
           data: {
-            name: `Shiproxx-${params.pickup.pincode}-${locationHash}`,
+            name: `Searchcraft-${params.pickup.pincode}-${locationHash}`,
             address,
             city: params.pickup.city,
             state: params.pickup.state,
@@ -366,7 +366,7 @@ export class ShipmaxxProvider extends BaseProvider {
   }
 
   /**
-   * Manifest the booked shipment in ShipMaxx before Shiproxx marks pickup as
+   * Manifest the booked shipment in ShipMaxx before Searchcraft marks pickup as
    * initiated. ShipMaxx exposes this as an HTML manifest endpoint rather than
    * a separate pickup-scheduling endpoint. A successful response creates the
    * upstream manifest required by ShipMaxx's handover workflow; an error must

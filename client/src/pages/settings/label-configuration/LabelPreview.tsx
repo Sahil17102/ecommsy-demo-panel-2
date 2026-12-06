@@ -1,6 +1,6 @@
 import Barcode from "react-barcode";
 import type { LabelSettings } from "./types";
-import defaultLogo from "@/assets/shipzee-logo.svg";
+const defaultLogo = "/searchcraft-logo.jpg";
 
 /** Dummy data that mirrors a realistic shipping label */
 const SAMPLE = {
@@ -29,7 +29,7 @@ const SAMPLE = {
     { name: "Silk Dupatta", hsn: "5007", sku: "DPT-SLK-01", qty: 1, total: 799 },
   ],
   pickup: {
-    name: "Shiproxx Warehouse",
+    name: "Searchcraft Warehouse",
     address: "Plot 12, DSIDC Complex",
     city: "New Delhi",
     state: "Delhi",
@@ -38,7 +38,7 @@ const SAMPLE = {
     gst: "07AABCU9603R1ZP",
   },
   rto: {
-    name: "Shiproxx Returns",
+    name: "Searchcraft Returns",
     address: "Plot 12, DSIDC Complex",
     city: "New Delhi",
     state: "Delhi",

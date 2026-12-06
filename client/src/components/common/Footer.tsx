@@ -101,11 +101,11 @@ export function Footer() {
             {/* Contact info */}
             <div className="space-y-3 mb-6">
               <a
-                href="mailto:cs@shipzee.tech"
+                href="mailto:cs@searchcraftdigital.com"
                 className="flex items-center gap-2.5 text-sm text-white/50 hover:text-white transition-colors no-underline"
               >
                 <Mail className="w-4 h-4 text-primary shrink-0" />
-                cs@shipzee.tech
+                cs@searchcraftdigital.com
               </a>
               <a
                 href="tel:+918750047039"
@@ -176,7 +176,7 @@ export function Footer() {
         {/* ─── Divider + bottom bar ─── */}
         <div className="border-t border-white/10 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-xs text-white/40">
-            &copy; {new Date().getFullYear()} Shiproxx. All rights reserved.
+            &copy; {new Date().getFullYear()} Searchcraft. All rights reserved.
           </p>
           <p className="text-xs text-white/30">
             Made with care in India

@@ -8,7 +8,7 @@ const TAG = "[Storage]";
  * Namespace every object under an optional, project-specific prefix so a shared
  * bucket can host multiple apps without key collisions. Stored keys remain
  * bare; the prefix is applied transparently at the S3 I/O boundary (here), so
- * upload and download stay in sync. Configure via S3_PREFIX (e.g. "shipzee").
+ * upload and download stay in sync. Configure via S3_PREFIX (e.g. "searchcraft").
  */
 function withPrefix(key: string): string {
   const prefix = (process.env.S3_PREFIX || "").replace(/^\/+|\/+$/g, "");

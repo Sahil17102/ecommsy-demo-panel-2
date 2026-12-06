@@ -1,7 +1,7 @@
 import { TruckMark } from "@/components/common/AppLogo";
 
 /**
- * Immersive Shiproxx "speed" backdrop for the auth screens — deep-navy canvas
+ * Immersive Searchcraft "speed" backdrop for the auth screens — deep-navy canvas
  * with aurora glow, a dotted grid, and a delivery route along which a flame dot
  * travels. Purely decorative; sits behind the auth card at any viewport size.
  */

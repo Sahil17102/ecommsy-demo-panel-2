@@ -768,7 +768,7 @@ export function OrdersPage({ type }: OrdersPageProps) {
       // Surface"), not the aggregator account behind it. Falls back to the
       // provider slug for older orders with no resolvable courier.
       render: (_, r) => {
-        const name = r.courierName || "Shiproxx Courier";
+        const name = r.courierName || "Searchcraft Courier";
         return (
           // antd's Tag is an inline-block with no maximum width, so a long
           // courier name grew past the column and printed on top of the AWB

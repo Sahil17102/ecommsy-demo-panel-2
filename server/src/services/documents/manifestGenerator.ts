@@ -114,7 +114,7 @@ export interface ManifestGroup {
 }
 
 export interface ManifestDocInput {
-  /** Platform display name — heads every sheet ("Shiproxx Manifest"). */
+  /** Platform display name — heads every sheet ("Searchcraft Manifest"). */
   platformName: string;
   /** Platform logo PNG. Always ours; never a courier's. */
   logo: Buffer | null;

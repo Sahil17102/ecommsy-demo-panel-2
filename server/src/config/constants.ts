@@ -5,7 +5,7 @@
  * (manifest masthead, PDF metadata). Overridable so a rebranded deployment
  * doesn't need a code change.
  */
-export const PLATFORM_NAME = process.env.PLATFORM_NAME || "Shiproxx";
+export const PLATFORM_NAME = process.env.PLATFORM_NAME || "Searchcraft";
 
 // ── Time helpers (human-readable building blocks) ──
 

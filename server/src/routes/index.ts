@@ -44,7 +44,7 @@ import { hideProviderIdentity } from "../utils/providerPrivacy.js";
 const router = Router();
 
 router.get("/health", (_req, res) => {
-  res.json({ ok: true, service: "shipzee-api" });
+  res.json({ ok: true, service: "searchcraft-api" });
 });
 
 // Courier webhook receivers (no auth — couriers POST directly)

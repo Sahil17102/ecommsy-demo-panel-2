@@ -235,10 +235,10 @@ export type Step = {
 };
 
 export const howItWorksSection = {
-  eyebrow: "How Shiproxx works",
+  eyebrow: "How Searchcraft works",
   title: "From store to doorstep, in minutes",
   subtitle:
-    "No engineering team, no messy integrations. Plug in your store, push your orders, and let Shiproxx pick the right courier, print labels and track every parcel automatically.",
+    "No engineering team, no messy integrations. Plug in your store, push your orders, and let Searchcraft pick the right courier, print labels and track every parcel automatically.",
 };
 
 export const steps: Step[] = [
@@ -317,13 +317,13 @@ export type Testimonial = {
 
 export const testimonialSection = {
   eyebrow: "Loved by operators",
-  title: "Brands ship faster with Shiproxx",
+  title: "Brands ship faster with Searchcraft",
 };
 
 export const testimonials: Testimonial[] = [
   {
     quote:
-      "Shiproxx has completely transformed our logistics operations. Multi-courier integration and smart routing have reduced shipping costs by 35%.",
+      "Searchcraft has completely transformed our logistics operations. Multi-courier integration and smart routing have reduced shipping costs by 35%.",
     name: "Rajesh Agarwal",
     role: "CEO, FashionHub India",
   },
@@ -405,7 +405,7 @@ export const plans: Plan[] = [
 /* -------------------------------------------------------------------------- */
 export const ctaBanner = {
   title: "Ready to transform your shipping?",
-  subtitle: "Join 10+ brands already using Shiproxx.",
+  subtitle: "Join 10+ brands already using Searchcraft.",
   button: { label: "Get Started Today", href: "#get-started" },
 };
 
@@ -420,7 +420,7 @@ export const footerColumns: FooterColumn[] = [
     links: [
       { label: "Home", href: "#home" },
       { label: "Services", href: "#services" },
-      { label: "Why Shiproxx", href: "#why" },
+      { label: "Why Searchcraft", href: "#why" },
       { label: "Pricing", href: "#pricing" },
     ],
   },

@@ -87,7 +87,7 @@ const CREATE_SUBSCRIPTION = `mutation CreateWebhook($topic: WebhookSubscriptionT
 }`;
 
 function webhookCallbackUrl(): string {
-  return (process.env.SHOPIFY_WEBHOOK_URL || "https://shipzee.tech/api/shopify/webhooks").replace(/\/$/, "");
+  return (process.env.SHOPIFY_WEBHOOK_URL || "https://searchcraft.tech/api/shopify/webhooks").replace(/\/$/, "");
 }
 
 async function ensureWebhooks(domain: string, token: string): Promise<Record<string, string>> {
@@ -274,7 +274,7 @@ export async function pushShopifyTracking(orderRowId: string): Promise<void> {
   const tracking = {
     number: order.awb,
     company: (order.metadata as Json | null)?.courierName || "Other",
-    url: `${(process.env.PUBLIC_TRACKING_URL || "https://shipzee.tech/track").replace(/\/$/, "")}/${encodeURIComponent(order.awb)}`,
+    url: `${(process.env.PUBLIC_TRACKING_URL || "https://searchcraft.tech/track").replace(/\/$/, "")}/${encodeURIComponent(order.awb)}`,
   };
   let fulfillmentId = link.shopifyFulfillmentGid;
   if (fulfillmentId) {

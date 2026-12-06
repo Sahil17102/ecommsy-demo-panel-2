@@ -9,7 +9,7 @@ import { cityStateLine, drawBlock, measureBlock } from "./pdfText.js";
 import { downloadDocument } from "../storage.js";
 import logger from "../../config/logger.js";
 
-const DEFAULT_LOGO_PATH = path.resolve(process.cwd(), "src/assets/logo.png");
+const DEFAULT_LOGO_PATH = path.resolve(process.cwd(), "src/assets/searchcraft-logo.jpg");
 
 type OrderRow = typeof orders.$inferSelect;
 type LabelSettingsRow = typeof labelSettings.$inferSelect;

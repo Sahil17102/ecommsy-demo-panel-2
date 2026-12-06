@@ -34,7 +34,7 @@ router.get(
   (req: Request, res: Response) => {
     res.json({
       success: true,
-      service: "shipzee-public-api",
+      service: "searchcraft-public-api",
       version: "v1",
       authenticatedUserId: req.userId,
       endpoints: [
@@ -76,7 +76,7 @@ router.post(
   asyncHandler(handleCreateOrder),
 );
 
-/** GET /api/v1/orders/:id — Fetch a single order by its Shiproxx order UUID. */
+/** GET /api/v1/orders/:id — Fetch a single order by its Searchcraft order UUID. */
 router.get(
   "/orders/:id",
   requireApiKey,

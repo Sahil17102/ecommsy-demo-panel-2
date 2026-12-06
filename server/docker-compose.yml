@@ -1,9 +1,9 @@
-name: shipzee
+name: searchcraft
 
 services:
   backend:
-    image: shipzee-backend
-    container_name: shipzee-backend
+    image: searchcraft-backend
+    container_name: searchcraft-backend
 
     build:
       context: .

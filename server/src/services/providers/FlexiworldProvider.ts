@@ -116,10 +116,10 @@ export class FlexiworldProvider extends BaseProvider {
 
   private warehousePayload(address: OrderCreationParams['pickup'], requestedName?: unknown): Json {
     const cleanWords = (value: unknown) => String(value ?? '').replace(/[^a-z0-9 ]/gi, ' ').replace(/\s+/g, ' ').trim();
-    const contact = cleanWords(address.contactName).slice(0, 20) || 'Shiproxx User';
-    const name = (cleanWords(requestedName) || `Shiproxx ${address.pincode}`).slice(0, 40);
+    const contact = cleanWords(address.contactName).slice(0, 20) || 'Searchcraft User';
+    const name = (cleanWords(requestedName) || `Searchcraft ${address.pincode}`).slice(0, 40);
     return {
-      name, contact_name: contact.length >= 2 ? contact : 'Shiproxx User', phone: address.phone,
+      name, contact_name: contact.length >= 2 ? contact : 'Searchcraft User', phone: address.phone,
       address_1: address.addressLine1, address_2: address.addressLine2 || undefined,
       city: address.city, state: address.state, zip: address.pincode,
       hide_label_address: 1, hide_label_pickup_mobile: 1, hide_label_products: 1,

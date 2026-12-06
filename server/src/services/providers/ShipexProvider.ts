@@ -99,7 +99,7 @@ export class ShipexProvider extends BaseProvider {
   /**
    * Retrieve the carrier-issued label for an AWB.
    *
-   * Shiproxx documents show this as a GET endpoint. Depending on the account
+   * Searchcraft documents show this as a GET endpoint. Depending on the account
    * and response headers it can return either a PDF directly or JSON containing
    * a downloadable URL, so both response shapes are handled.
    */
@@ -167,7 +167,7 @@ export class ShipexProvider extends BaseProvider {
    * Generate the upstream manifest for one or more AWBs.
    *
    * This is called by the existing seller "Manifest & Ship" workflow through
-   * requestPickup, so the local order is advanced only after Shiproxx accepts
+   * requestPickup, so the local order is advanced only after Searchcraft accepts
    * the manifest request.
    */
   async manifestShipments(

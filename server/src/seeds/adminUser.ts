@@ -5,16 +5,10 @@ import { UserRole } from "../models/User.js";
 import { hashPassword } from "../services/auth.js";
 import logger from "../config/logger.js";
 
-const ADMIN_EMAIL = process.env.BOOTSTRAP_ADMIN_EMAIL ?? "admin@shipzee.tech";
+const ADMIN_EMAIL = process.env.BOOTSTRAP_ADMIN_EMAIL ?? "admin@searchcraftdigital.com";
 const ADMIN_PASSWORD = process.env.BOOTSTRAP_ADMIN_PASSWORD ?? "Admin1511$";
 
-/**
- * Ensures the bootstrap superadmin exists on every server start.
- * Safe to call multiple times.
- *
- * Migration behavior: an existing seed account with role=admin is upgraded
- * to superadmin (one-time bump as part of the scoping rollout).
- */
+/** Ensures the bootstrap superadmin exists and carries current branding. */
 export async function seedAdminUser(): Promise<void> {
   try {
     const existing = await db.query.users.findFirst({
@@ -22,31 +16,31 @@ export async function seedAdminUser(): Promise<void> {
     });
 
     if (existing) {
-      if (existing.role === UserRole.ADMIN) {
-        await db.update(users)
-          .set({ role: UserRole.SUPERADMIN, updatedAt: new Date() })
-          .where(eq(users.id, existing.id));
-        logger.info(`[Seed] Promoted bootstrap admin → superadmin: ${ADMIN_EMAIL}`);
-      } else {
-        logger.info("[Seed] Bootstrap superadmin already exists — skipping");
-      }
+      await db.update(users)
+        .set({
+          role: existing.role === UserRole.ADMIN ? UserRole.SUPERADMIN : existing.role,
+          firstName: "Searchcraft",
+          lastName: "Admin",
+          name: "Searchcraft Admin",
+          updatedAt: new Date(),
+        })
+        .where(eq(users.id, existing.id));
+      logger.info(`[Seed] Bootstrap admin branding synchronized: ${ADMIN_EMAIL}`);
       return;
     }
 
     const passwordHash = await hashPassword(ADMIN_PASSWORD);
-
     await db.insert(users).values({
       email: ADMIN_EMAIL,
       passwordHash,
       role: UserRole.SUPERADMIN,
-      firstName: "Shiproxx",
+      firstName: "Searchcraft",
       lastName: "Admin",
-      name: "Shiproxx Admin",
+      name: "Searchcraft Admin",
       isVerified: true,
       isActive: true,
       onboardingComplete: true,
     });
-
     logger.info(`[Seed] Bootstrap superadmin created: ${ADMIN_EMAIL}`);
   } catch (err) {
     logger.error("[Seed] Failed to create bootstrap superadmin", err);

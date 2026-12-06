@@ -38,10 +38,10 @@ const allowedOrigins = [
   "http://localhost:5174",
   "http://localhost:5175",
   "http://localhost:5176",
-  "https://shipzee.tech",
-  "https://www.shipzee.tech",
-  "https://app.shipzee.tech",
-  "https://admin.shipzee.tech",
+  "https://searchcraft.tech",
+  "https://www.searchcraft.tech",
+  "https://app.searchcraft.tech",
+  "https://admin.searchcraft.tech",
 ].filter(Boolean);
 
 app.use(cors({

@@ -170,7 +170,7 @@ function NdrRow({ order, index, onAction }: { order: Order; index: number; onAct
         <div className="flex items-center min-w-0">
           <span className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] bg-primary/[0.06] border border-primary/[0.12] text-primary font-bold truncate max-w-full">
             <Truck className="w-3 h-3 shrink-0" />
-            <span className="truncate">{order.courierName || "Shiproxx Courier"}</span>
+            <span className="truncate">{order.courierName || "Searchcraft Courier"}</span>
           </span>
         </div>
 

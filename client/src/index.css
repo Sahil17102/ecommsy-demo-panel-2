@@ -716,7 +716,7 @@
 }
 
 /* ============================================================================
-   Shiproxx landing — composite gradient utilities (literal, light-only site).
+   Searchcraft landing — composite gradient utilities (literal, light-only site).
    Mirrors the Tailwind v4 @utility helpers from the standalone landing.
    ========================================================================== */
 @layer utilities {
@@ -743,7 +743,7 @@
 }
 
 /* ============================================================================
-   Shiproxx landing — scale tokens exposed as CSS variables so inline
+   Searchcraft landing — scale tokens exposed as CSS variables so inline
    var(--color-brand-*) usages inside the ported landing (Hero SVG, Logo mark,
    dotted backgrounds) resolve. Mirrors the Tailwind config color scale 1:1.
    These names don't overlap the dream app vars (--color-text/border/bg/…).

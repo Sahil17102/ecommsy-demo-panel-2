@@ -1,7 +1,7 @@
 {
-  "name": "shipzee",
+  "name": "searchcraft",
   "private": true,
-  "description": "Shiproxx - courier aggregator platform",
+  "description": "Searchcraft - courier aggregator platform",
   "scripts": {
     "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
     "dev:all": "concurrently \"npm run dev:server\" \"npm run dev:client\" \"npm run dev:admin\"",

@@ -17,7 +17,7 @@ async function sendSmtpEmail(params: SendEmailParams): Promise<boolean> {
   });
   try {
     const result = await transport.sendMail({
-      from: { name: process.env.EMAIL_FROM_NAME || 'Shiproxx', address: process.env.EMAIL_FROM || user },
+      from: { name: process.env.EMAIL_FROM_NAME || 'Searchcraft', address: process.env.EMAIL_FROM || user },
       to: params.to, subject: params.subject, html: params.html,
       text: params.text ?? stripHtml(params.html),
     });
@@ -48,8 +48,8 @@ export interface SendEmailParams {
 export async function sendEmail(params: SendEmailParams): Promise<boolean> {
   if (process.env.EMAIL_TRANSPORT === 'smtp') return sendSmtpEmail(params);
   const apiKey = process.env.BREVO_API_KEY;
-  const from = process.env.EMAIL_FROM ?? "noreply@shipzee.tech";
-  const fromName = process.env.EMAIL_FROM_NAME ?? "Shiproxx";
+  const from = process.env.EMAIL_FROM ?? "noreply@searchcraftdigital.com";
+  const fromName = process.env.EMAIL_FROM_NAME ?? "Searchcraft";
 
   if (!apiKey) {
     logger.warn(`${TAG} BREVO_API_KEY not configured — skipping email to ${params.to}`);

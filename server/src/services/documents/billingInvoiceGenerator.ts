@@ -19,7 +19,7 @@ interface RateSnapshot {
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 // Resolve from src/ (dev) or dist/ (prod) — assets live in src/assets/ always
-const LOGO_PATH = path.resolve(__dirname, "../../assets/logo.png").replace("/dist/", "/src/");
+const LOGO_PATH = path.resolve(__dirname, "../../assets/searchcraft-logo.jpg").replace("/dist/", "/src/");
 
 interface BillingInvoicePdfInput {
   invoiceNumber: string;
@@ -37,7 +37,7 @@ interface BillingInvoicePdfInput {
   totalCodCharges: number;
 }
 
-const PLATFORM_NAME = "Shiproxx";
+const PLATFORM_NAME = "Searchcraft";
 const PLATFORM_ADDRESS = "India";
 const PLATFORM_GST = "";
 

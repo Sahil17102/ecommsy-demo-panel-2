@@ -50,24 +50,24 @@ const DTDC_ORIGINS: Array<{
     pincode: "411045",
   },
   {
-    name: "SHIPROXX",
+    name: "SEARCHCRAFT",
     phone: "8750047039",
     addressLine1: "A 55 KAKROLA",
     addressLine2: "DELHI",
     city: "Delhi",
     state: "Delhi",
     pincode: "110049",
-    companyName: "SHIPROXX",
+    companyName: "SEARCHCRAFT",
   },
   {
-    name: "SHIPROXX",
+    name: "SEARCHCRAFT",
     phone: "8750047039",
     addressLine1: "F 101 PLOT NO 4 DWARKA",
     addressLine2: "SEC 6",
     city: "Delhi",
     state: "Delhi",
     pincode: "110075",
-    companyName: "SHIPROXX",
+    companyName: "SEARCHCRAFT",
   },
 ];
 

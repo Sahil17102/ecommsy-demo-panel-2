@@ -49,12 +49,7 @@ const PAGE_BG = "#F4F5F7";
 const BRAND_PRIMARY = "#96286E"; // Deep Magenta — primary CTA / link color in emails
 const BRAND_ACCENT = "#EF5C20";  // Vermilion Orange — gradient accent only
 
-// Hosted logo URL. Email clients can't reach {{appUrl}} when CLIENT_URL is
-// localhost, so the logo is referenced by its absolute deployed URL (kept
-// independent of CLIENT_URL on purpose). Served from client/public/shipzee-logo.png
-// on the deployed Vercel frontend. Mirrors the dream-services pattern.
-// NOTE: takes effect once the client is redeployed with the new public asset.
-const BRAND_LOGO_URL = "https://shipzee.vercel.app/shipzee-logo.png";
+const BRAND_LOGO_URL = `${(process.env.CLIENT_URL ?? "http://189.72.158.26:18180").replace(/\/$/, "")}/searchcraft-logo.jpg`;
 
 const button = (href: string, label: string): string => `
   <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin: 24px 0;">
@@ -125,7 +120,7 @@ const wrap = (bodyHtml: string, opts: WrapOptions = {}): string => {
                              style="display: block; width: 40px; height: 40px; border: 0; border-radius: 10px; object-fit: contain;" />
                       </td>
                       <td style="vertical-align: middle; color: ${TEXT_PRIMARY}; font-family: ${FONT}; font-size: 20px; font-weight: 700; letter-spacing: -0.3px;">
-                        Shiproxx
+                        Searchcraft
                       </td>
                     </tr>
                   </table>
@@ -651,7 +646,7 @@ export const NOTIFICATION_EVENTS: Record<string, EventDefinition> = {
             infoRow("Successful", "{{succeeded}}") +
             infoRow("Failed", "{{failed}}"),
         )}
-        ${muted("Open Notifications in Shiproxx to see the result and failure reason for every order in this file.")}
+        ${muted("Open Notifications in Searchcraft to see the result and failure reason for every order in this file.")}
       `,
         {
           preheader: "{{succeeded}} of {{total}} orders uploaded successfully.",

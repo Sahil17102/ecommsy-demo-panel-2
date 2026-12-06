@@ -54,7 +54,7 @@ export interface ListDeliveriesResponse {
 }
 
 // ── API key ──
-// One key per account, issued by Shiproxx (admin). The seller can only view it.
+// One key per account, issued by Searchcraft (admin). The seller can only view it.
 
 export interface ApiKey {
   id: string;

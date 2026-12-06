@@ -11,7 +11,7 @@ export function useCreateOrder() {
     onSuccess: (order) => {
       queryClient.invalidateQueries({ queryKey: ORDERS_QUERY_KEY });
       toast.success("Order created successfully", {
-        description: `AWB: ${order.awb} — ${order.courierName ?? "Shiproxx Courier"}`,
+        description: `AWB: ${order.awb} — ${order.courierName ?? "Searchcraft Courier"}`,
       });
     },
     onError: (error: Error) => {
@@ -172,7 +172,7 @@ export function useBookDraft() {
     mutationFn: (id: string) => ordersApi.bookDraft(id),
     onSuccess: (order) => {
       queryClient.invalidateQueries({ queryKey: ORDERS_QUERY_KEY });
-      toast.success("Order booked", { description: `AWB: ${order.awb} — ${order.courierName ?? "Shiproxx Courier"}` });
+      toast.success("Order booked", { description: `AWB: ${order.awb} — ${order.courierName ?? "Searchcraft Courier"}` });
     },
     onError: (error: Error) => {
       toast.error("Could not book draft", { description: error.message });

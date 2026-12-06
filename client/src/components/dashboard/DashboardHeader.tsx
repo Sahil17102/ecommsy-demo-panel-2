@@ -92,7 +92,7 @@ export function DashboardHeader({ onMobileMenuOpen, sidebarCollapsed, onToggleSi
       const { data } = await api.get("/orders", { params: { search: q, limit: 5 } });
       setResults((data.orders ?? []).map((o: any) => ({
         id: o.id, orderId: o.orderId, awb: o.awb, status: o.status,
-        courierName: o.courierName || "Shiproxx Courier", city: o.deliveryAddress?.city,
+        courierName: o.courierName || "Searchcraft Courier", city: o.deliveryAddress?.city,
       })));
     } catch { setResults([]); }
     finally { setSearching(false); }

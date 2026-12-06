@@ -1,21 +1,21 @@
 import { WEBHOOK_EVENTS } from "../services/webhook.js";
 
 /**
- * OpenAPI 3.0 specification for the public Shiproxx API (v1).
+ * OpenAPI 3.0 specification for the public Searchcraft API (v1).
  * Served as JSON by the docs router and rendered by the hosted docs page.
  */
 export const openApiSpec = {
   openapi: "3.0.3",
   info: {
-    title: "Shiproxx Public API",
+    title: "Searchcraft Public API",
     version: "1.0.0",
     description: [
-      "The Shiproxx Public API lets you manage pickup addresses, create and cancel",
+      "The Searchcraft Public API lets you manage pickup addresses, create and cancel",
       "shipments, look up orders, track by AWB, and run serviceability / rate checks",
       "programmatically.",
       "",
       "## Authentication",
-      "There is **one API key per account**, issued by Shiproxx. You do **not** generate",
+      "There is **one API key per account**, issued by Searchcraft. You do **not** generate",
       "it yourself — view (and copy) your key from **Settings → API Integration**. If no",
       "key has been issued yet, contact your account manager / support to get one; the",
       "same channel rotates it if needed.",
@@ -38,7 +38,7 @@ export const openApiSpec = {
     ].join("\n"),
   },
   servers: [
-    { url: "https://app.shipzee.tech/api/v1", description: "Production" },
+    { url: "https://app.searchcraft.tech/api/v1", description: "Production" },
     { url: "http://localhost:3002/api/v1", description: "Local development" },
   ],
   security: [{ ApiKeyHeader: [] }, { BearerApiKey: [] }],
@@ -291,7 +291,7 @@ export const openApiSpec = {
             in: "path",
             required: true,
             schema: { type: "string", format: "uuid" },
-            description: "Shiproxx order UUID",
+            description: "Searchcraft order UUID",
           },
         ],
         responses: {
@@ -314,7 +314,7 @@ export const openApiSpec = {
             in: "path",
             required: true,
             schema: { type: "string", format: "uuid" },
-            description: "Shiproxx order UUID",
+            description: "Searchcraft order UUID",
           },
         ],
         requestBody: {

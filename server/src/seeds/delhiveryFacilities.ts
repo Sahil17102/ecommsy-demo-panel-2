@@ -11,7 +11,7 @@
  *   DATABASE_URL           — required
  *   SEED_FACILITIES_JSON   — optional, override the default fixture path
  *   SEED_USER_EMAIL        — optional, override the owning user (default
- *                            admin@shipzee.tech)
+ *                            admin@searchcraft.tech)
  */
 
 import dotenv from "dotenv";
@@ -25,7 +25,7 @@ import logger from "../config/logger.js";
 
 dotenv.config();
 
-const DEFAULT_USER_EMAIL = "admin@shipzee.tech";
+const DEFAULT_USER_EMAIL = "admin@searchcraft.tech";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const DEFAULT_FIXTURE_PATH = resolve(here, "data/delhiveryFacilities.json");

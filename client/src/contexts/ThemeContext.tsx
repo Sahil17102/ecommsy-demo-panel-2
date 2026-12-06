@@ -8,7 +8,7 @@ import {
 } from "react";
 import { injectThemeVars, type ThemeMode } from "@/theme";
 
-const STORAGE_KEY = "shipzee-theme";
+const STORAGE_KEY = "searchcraft-theme";
 
 interface ThemeContextType {
   mode: ThemeMode;

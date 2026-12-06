@@ -173,7 +173,7 @@ function OrderSearchResult({
           </div>
           <div className="text-sm text-muted flex flex-wrap gap-3">
             <span>AWB: <strong className="text-foreground">{order.awb || "—"}</strong></span>
-            <span>Courier: <strong className="text-foreground">{order.courierName || "Shiproxx Courier"}</strong></span>
+            <span>Courier: <strong className="text-foreground">{order.courierName || "Searchcraft Courier"}</strong></span>
             <span>{order.deliveryAddress?.contactName ?? "—"} &middot; {order.deliveryAddress?.city ?? "—"}</span>
           </div>
         </div>
@@ -203,7 +203,7 @@ function OrderTrackingDetail({
           <DetailRow label="Order ID" value={order.orderId} />
           <DetailRow label="AWB" value={order.awb || "—"} />
           <DetailRow label="Status" value={<StatusTag status={order.status} />} />
-          <DetailRow label="Courier" value={order.courierName || "Shiproxx Courier"} />
+          <DetailRow label="Courier" value={order.courierName || "Searchcraft Courier"} />
           <DetailRow label="Payment" value={<Tag>{order.paymentType?.toUpperCase() ?? "—"}</Tag>} />
           <DetailRow label="Weight" value={`${order.weight}g`} />
           <DetailRow label="Total Charge" value={formatCurrency(order.rate?.totalCharge ?? 0)} />

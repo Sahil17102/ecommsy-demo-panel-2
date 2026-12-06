@@ -369,7 +369,7 @@ export class NimbusPostProvider extends BaseProvider {
       ).trim();
       // NimbusPost requires at least three characters. Preserve the seller's
       // nickname when valid; otherwise derive a stable provider-only key
-      // without changing the saved pickup address shown in Shiproxx.
+      // without changing the saved pickup address shown in Searchcraft.
       const warehouseName = rawWarehouseName.length >= 3
         ? rawWarehouseName
         : `${rawWarehouseName || "hub"}-${params.pickup.pincode}`;

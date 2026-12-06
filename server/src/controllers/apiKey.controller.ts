@@ -60,7 +60,7 @@ export async function issueKeyForUser(
 /**
  * GET /api-keys — Return the seller's single active API key (full plaintext so
  * they can copy it), or null. The seller cannot create or revoke keys — keys
- * are issued by Shiproxx (admin).
+ * are issued by Searchcraft (admin).
  */
 export async function handleGetMyApiKey(req: Request, res: Response) {
   const row = await findActiveKey(req.userId!);

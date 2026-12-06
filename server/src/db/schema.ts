@@ -1,5 +1,5 @@
 /**
- * Drizzle Postgres schema for Shiproxx.
+ * Drizzle Postgres schema for Searchcraft.
  * Derived from ../../../ER_DIAGRAM.md. RBAC tables (admin_role_presets,
  * admin_audit_logs) and manual courier tables are intentionally omitted.
  */

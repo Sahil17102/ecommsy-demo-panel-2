@@ -50,7 +50,7 @@ function App() {
         }
       />
 
-      {/* Public marketing site (Shiproxx landing) */}
+      {/* Public marketing site (Searchcraft landing) */}
       <Route path="/" element={<LandingPage />} />
 
       {/* Protected app — no /dashboard prefix */}

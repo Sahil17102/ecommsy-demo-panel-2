@@ -26,14 +26,14 @@ export interface SiteConfig {
 }
 
 export const site: SiteConfig = {
-  name: "Shiproxx",
+  name: "Searchcraft",
   tagline: "The Next Move in Logistics.",
-  domain: "shipzee.tech",
+  domain: "searchcraftdigital.com",
   description:
     "Multi-courier shipping, automated fulfillment, real-time tracking, COD reconciliation and advanced analytics built for B2B and B2C businesses.",
   contact: {
     phone: "+91 89298 90298",
-    email: "support@shipzee.tech",
+    email: "support@searchcraftdigital.com",
   },
   social: [{ label: "LinkedIn", href: "#linkedin", icon: LinkedinIcon }],
   cta: {
@@ -49,14 +49,14 @@ export const nav: NavLink[] = [
     label: "Services",
     href: "#services",
     children: [
-      { label: "Shiproxx Priority", href: "#services" },
+      { label: "Searchcraft Priority", href: "#services" },
       { label: "COD Delivery", href: "#services" },
-      { label: "Shiproxx Buddies", href: "#services" },
+      { label: "Searchcraft Buddies", href: "#services" },
       { label: "Warehouse Services", href: "#services" },
       { label: "Dark Store Services", href: "#services" },
     ],
   },
-  { label: "Why Shiproxx", href: "#why" },
+  { label: "Why Searchcraft", href: "#why" },
   {
     label: "Information Hub",
     href: "#hub",

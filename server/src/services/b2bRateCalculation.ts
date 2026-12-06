@@ -237,7 +237,7 @@ export async function fetchB2bAvailableCouriers(
   }
 
   // 2. Run API serviceability check (manual-courier support removed for
-  // Shiproxx). Results are per-account; we then bind each courier to
+  // Searchcraft). Results are per-account; we then bind each courier to
   // its specific account via `couriers.metaData.serviceProviderId`.
   const totalWeightG = packages.reduce((sum, p) => sum + p.weight * 1000, 0);
   const { byAccountId, accounts } = await checkServiceability({

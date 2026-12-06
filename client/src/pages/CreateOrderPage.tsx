@@ -316,7 +316,7 @@ export function CreateOrderPage() {
     if (stored.courierId && r) {
       editCourierFallbackRef.current = {
         courierId: stored.courierId,
-        name: draftOrder.courierName ?? "Shiproxx Courier",
+        name: draftOrder.courierName ?? "Searchcraft Courier",
         logo: null,
         mode: "surface",
         zone: { code: r.zone, name: r.zone },
