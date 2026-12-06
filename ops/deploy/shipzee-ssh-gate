@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+readonly original_command="${SSH_ORIGINAL_COMMAND-}"
+
+if [[ "$original_command" =~ ^shipzee-deploy[[:space:]]+([0-9a-f]{40})[[:space:]]*$ ]]; then
+  exec sudo -n /usr/local/sbin/shipzee-deploy "${BASH_REMATCH[1]}"
+fi
+
+echo "Denied: this key may only deploy an exact Shipzee commit." >&2
+exit 126

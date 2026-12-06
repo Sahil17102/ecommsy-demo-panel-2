@@ -1,0 +1,1 @@
+ALTER TABLE "booking_jobs" ADD COLUMN "batch_id" uuid;

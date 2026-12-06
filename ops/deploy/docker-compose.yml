@@ -1,0 +1,16 @@
+# Install as /etc/shipzee/docker-compose.yml, owned by root and mode 0644.
+# Keeping policy outside Git prevents a commit from controlling other services.
+name: shipzee
+
+services:
+  backend:
+    image: shipzee-backend
+    container_name: shipzee-backend
+    build:
+      context: /opt/apps/shipzee/server
+      dockerfile: Dockerfile
+    ports:
+      - "3001:3001"
+    env_file:
+      - /opt/apps/shipzee/server/.env
+    restart: unless-stopped

@@ -1,0 +1,33 @@
+name: Deploy Shipzee to VPS
+
+# Deliberately manual-only. A merge or push must not deploy Phase 1 (or any
+# other revision) until the production environment is explicitly approved.
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: shipzee-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy selected main revision
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    environment: shipzee-production
+
+    steps:
+      - name: Deploy through the Shipzee-only SSH gate
+        # appleboy/ssh-action v1.0.3, pinned to the immutable commit.
+        uses: appleboy/ssh-action@029f5b4aeeeb58fdfe1410a5d17f967dacf36262
+        with:
+          host: ${{ vars.SHIPZEE_DEPLOY_HOST }}
+          port: ${{ vars.SHIPZEE_DEPLOY_PORT || 22 }}
+          username: shipzee-deploy
+          key: ${{ secrets.SHIPZEE_DEPLOY_SSH_KEY }}
+          fingerprint: ${{ secrets.SHIPZEE_DEPLOY_HOST_FINGERPRINT }}
+          timeout: 30s
+          command_timeout: 30m
+          script: shipzee-deploy ${{ github.sha }}

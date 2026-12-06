@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+
+api-docs/
+
+# Build
+dist/
+*.tsbuildinfo
+.vite/
+
+# Test
+coverage/
+
+# Env
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editor
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+lead-magnet/

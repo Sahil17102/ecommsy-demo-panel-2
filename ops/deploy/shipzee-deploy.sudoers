@@ -1,0 +1,2 @@
+# Validate with visudo -cf before installation.
+shipzee-deploy ALL=(root) NOPASSWD: /usr/local/sbin/shipzee-deploy *

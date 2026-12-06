@@ -1,0 +1,80 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+umask 027
+
+readonly app_root="/opt/apps/shipzee"
+readonly admin_root="/var/www/shipzee-admin"
+readonly client_root="/var/www/shipzee-client"
+readonly compose_file="/etc/shipzee/docker-compose.yml"
+readonly deploy_user="shipzee-deploy"
+readonly state_root="/var/lib/shipzee-deploy"
+readonly backup_root="/var/backups/shipzee-deploy"
+
+fail() {
+  echo "Shipzee deployment refused: $*" >&2
+  exit 1
+}
+
+[[ $# -eq 1 ]] || fail "expected one commit SHA"
+readonly requested_sha="$1"
+[[ "$requested_sha" =~ ^[0-9a-f]{40}$ ]] || fail "invalid commit SHA"
+[[ $EUID -eq 0 ]] || fail "root wrapper required"
+
+for path in "$app_root" "$admin_root" "$client_root"; do
+  [[ -d "$path" && ! -L "$path" ]] || fail "missing or unsafe path: $path"
+done
+[[ -f "$compose_file" && ! -L "$compose_file" ]] || fail "missing protected Compose file"
+
+for command in curl flock git npm rsync tar docker runuser; do
+  command -v "$command" >/dev/null || fail "missing command: $command"
+done
+
+install -d -m 0750 "$state_root" "$backup_root"
+exec 9>"$state_root/deploy.lock"
+flock -n 9 || fail "another Shipzee deployment is running"
+
+run_as_deployer() {
+  runuser -u "$deploy_user" -- "$@"
+}
+
+run_as_deployer git -C "$app_root" fetch --no-tags origin main
+readonly remote_sha="$(run_as_deployer git -C "$app_root" rev-parse --verify origin/main)"
+[[ "$requested_sha" == "$remote_sha" ]] || fail "requested SHA is not current origin/main"
+
+[[ -z "$(run_as_deployer git -C "$app_root" status --porcelain --untracked-files=normal)" ]] || \
+  fail "application checkout is not clean"
+
+readonly previous_sha="$(run_as_deployer git -C "$app_root" rev-parse --verify HEAD)"
+readonly deployment_id="$(date -u +%Y%m%dT%H%M%SZ)-${requested_sha:0:12}"
+readonly deployment_backup="$backup_root/$deployment_id"
+install -d -m 0750 "$deployment_backup"
+tar -C /var/www -czf "$deployment_backup/shipzee-admin.tgz" shipzee-admin
+tar -C /var/www -czf "$deployment_backup/shipzee-client.tgz" shipzee-client
+printf '%s\n' "$previous_sha" >"$deployment_backup/previous-sha"
+printf '%s\n' "$deployment_backup" >"$state_root/latest-backup"
+
+run_as_deployer git -C "$app_root" reset --hard "$requested_sha"
+run_as_deployer npm --prefix "$app_root/admin" ci
+run_as_deployer npm --prefix "$app_root/admin" run build
+run_as_deployer npm --prefix "$app_root/client" ci
+run_as_deployer npm --prefix "$app_root/client" run build
+
+docker compose --project-name shipzee --file "$compose_file" up -d --build
+[[ "$(docker inspect --format '{{.State.Running}}' shipzee-backend)" == "true" ]] || \
+  fail "Shipzee backend is not running"
+
+backend_ready=false
+for _ in {1..30}; do
+  if curl --fail --silent --show-error --max-time 3 http://127.0.0.1:3001/api/health >/dev/null; then
+    backend_ready=true
+    break
+  fi
+  sleep 2
+done
+[[ "$backend_ready" == true ]] || fail "Shipzee backend health check failed"
+
+rsync -a --delete "$app_root/admin/dist/" "$admin_root/"
+rsync -a --delete "$app_root/client/dist/" "$client_root/"
+
+printf '%s\n' "$requested_sha" >"$state_root/current-sha"
+echo "Shipzee deployment completed: $requested_sha"
