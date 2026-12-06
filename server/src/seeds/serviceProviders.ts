@@ -325,9 +325,13 @@ const serviceProviders = [
   },
 ];
 
-async function seed() {
-  await connectDB();
-  logger.info("Connected to Postgres for seeding");
+export async function seedServiceProviders(
+  { manageConnection = true }: { manageConnection?: boolean } = {},
+) {
+  if (manageConnection) {
+    await connectDB();
+    logger.info("Connected to Postgres for seeding");
+  }
 
   // Remove old service providers not in the new list. Schema field is `slug`.
   const newKeys = serviceProviders.map((sp) => sp.serviceProvider);
@@ -406,10 +410,29 @@ async function seed() {
   }
 
   logger.info("Service providers seeding complete");
-  await disconnectDB();
+  if (manageConnection) await disconnectDB();
 }
 
-seed().catch((err) => {
-  logger.error("Seeding failed", err);
-  process.exit(1);
-});
+/** Seed a fresh deployment without overwriting providers configured later. */
+export async function ensureServiceProviders(): Promise<void> {
+  const existing = await db
+    .select({ id: serviceProvidersTable.id })
+    .from(serviceProvidersTable)
+    .limit(1);
+
+  if (existing.length > 0) {
+    logger.info("[Seed] Service providers already exist — skipping bootstrap seed");
+    return;
+  }
+
+  logger.info("[Seed] Empty service provider table — loading bootstrap providers");
+  await seedServiceProviders({ manageConnection: false });
+}
+
+const invokedDirectly = /[\\/]serviceProviders\.(?:ts|js)$/.test(process.argv[1] ?? "");
+if (invokedDirectly) {
+  seedServiceProviders().catch((err) => {
+    logger.error("Seeding failed", err);
+    process.exit(1);
+  });
+}

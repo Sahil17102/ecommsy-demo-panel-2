@@ -12,6 +12,7 @@ import routes from "./routes/index.js";
 import docsRouter from "./routes/docs.js";
 import { seedAdminUser } from "./seeds/adminUser.js";
 import { seedAdminRolePresets } from "./seeds/rolePresets.js";
+import { ensureServiceProviders } from "./seeds/serviceProviders.js";
 import { seedPlans } from "./services/plan.js";
 import { startAllCrons } from "./cron/index.js";
 import { initRealtime } from "./services/realtime.js";
@@ -68,6 +69,7 @@ app.use("/api", routes);
 
 async function start() {
   await connectDB();
+  await ensureServiceProviders();
   await seedAdminUser();
   await seedAdminRolePresets();
   await seedPlans();
