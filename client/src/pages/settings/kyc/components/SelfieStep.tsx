@@ -1,4 +1,4 @@
-import { useState, useRef, useCallback, useEffect } from "react";
+import { useState, useRef, useCallback, useEffect, type ChangeEvent } from "react";
 import Webcam from "react-webcam";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -120,6 +120,23 @@ export function SelfieStep({ kyc, onNext, onBack }: SelfieStepProps) {
     }
   };
 
+  const handleFallbackUpload = async (event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+    if (!file) return;
+    if (!file.type.startsWith("image/")) {
+      toast.error("Please choose an image file.");
+      return;
+    }
+    try {
+      await uploadMutation.mutateAsync({ documentKey: "selfie", file });
+      toast.success("Selfie uploaded successfully");
+      onNext();
+    } catch (err: any) {
+      toast.error(err?.response?.data?.error || err?.message || "Failed to upload selfie");
+    }
+  };
+
   return (
     <motion.div
       initial={{ opacity: 0, x: 20 }}
@@ -220,7 +237,9 @@ export function SelfieStep({ kyc, onNext, onBack }: SelfieStepProps) {
                         const msg =
                           err instanceof DOMException && err.name === "NotAllowedError"
                             ? "Camera permission denied. Please allow camera access in your browser settings."
-                            : "Camera not available. Please check your device.";
+                            : window.isSecureContext
+                              ? "Camera not available. Please check your device."
+                              : "Camera access needs HTTPS. You can upload a selfie instead.";
                         setCameraError(msg);
                       }}
                       mirrored
@@ -242,6 +261,11 @@ export function SelfieStep({ kyc, onNext, onBack }: SelfieStepProps) {
                       >
                         Retry
                       </button>
+                      <label className="mt-1 inline-flex cursor-pointer items-center gap-2 rounded-lg border border-white/20 px-4 py-2 text-xs font-bold text-white hover:bg-white/10">
+                        <Upload className="h-3.5 w-3.5" />
+                        Upload selfie instead
+                        <input type="file" accept="image/*" className="hidden" onChange={handleFallbackUpload} />
+                      </label>
                     </div>
                   )}
 
