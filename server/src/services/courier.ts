@@ -18,6 +18,7 @@ export interface CourierListItem {
   id: string;
   name: string;
   serviceProvider: string;
+  serviceProviderId: string | null;
   serviceProviderDisplayName: string;
   courierType: "delivery";
   businessType: string[];
@@ -27,13 +28,16 @@ export interface CourierListItem {
   updatedAt: Date;
 }
 
-function toListItem(doc: CourierRow): CourierListItem {
+function toListItem(doc: CourierRow, accounts: Map<string, string>): CourierListItem {
   const brand = brandFor(doc.serviceProvider);
+  const meta = (doc.metaData ?? {}) as Record<string, unknown>;
+  const serviceProviderId = typeof meta.serviceProviderId === "string" ? meta.serviceProviderId : null;
   return {
     id: doc.id,
     name: doc.name,
     serviceProvider: doc.serviceProvider,
-    serviceProviderDisplayName: brand.name,
+    serviceProviderId,
+    serviceProviderDisplayName: (serviceProviderId && accounts.get(serviceProviderId)) || brand.name,
     // courierType isn't a column on the new schema; default to "delivery".
     courierType: (doc.courierType as "delivery" | null) ?? "delivery",
     businessType: doc.businessType ?? [],
@@ -81,7 +85,7 @@ export async function listCouriers(opts?: {
     ? and(...conditions, eq(couriers.isEnabled, true))
     : eq(couriers.isEnabled, true);
 
-  const [totalRow, docs, enabledCountRow] = await Promise.all([
+  const [totalRow, docs, enabledCountRow, accountRows] = await Promise.all([
     db.select({ value: count() }).from(couriers).where(whereClause).then((r) => r[0]?.value ?? 0),
     db
       .select()
@@ -91,13 +95,14 @@ export async function listCouriers(opts?: {
       .offset(skip)
       .limit(limit),
     db.select({ value: count() }).from(couriers).where(enabledWhere).then((r) => r[0]?.value ?? 0),
+    db.select({ id: serviceProviders.id, name: serviceProviders.name }).from(serviceProviders),
   ]);
 
   const total = totalRow;
   const enabledCount = enabledCountRow;
 
   return {
-    couriers: docs.map((doc) => toListItem(doc)),
+    couriers: docs.map((doc) => toListItem(doc, new Map(accountRows.map((row) => [row.id, row.name])))),
     pagination: {
       page,
       limit,

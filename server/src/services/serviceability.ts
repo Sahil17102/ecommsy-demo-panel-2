@@ -70,6 +70,13 @@ async function checkAccount(account: ProviderAccount, params: ServiceabilityPara
   const fallbackServiceable: ServiceabilityResult = { accountId: account.id, provider: account.slug, serviceable: true };
   const fallbackUnserviceable: ServiceabilityResult = { ...fallbackServiceable, serviceable: false };
 
+  // The isolated demo catalog deliberately contains no production courier
+  // credentials. Treat its catalog-backed accounts as serviceable so seller
+  // rate selection uses the local demo matrix without calling live providers.
+  if (account.credentials?.b2c?.values?.catalogMode === "isolated-demo") {
+    return fallbackServiceable;
+  }
+
   const provider = createProvider(account);
   // No integration class → assume serviceable so the brand still shows (the order
   // flow fails loudly later if actually used).

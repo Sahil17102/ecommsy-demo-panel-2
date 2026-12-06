@@ -16,6 +16,7 @@
     "seed:locations": "tsx src/seeds/locations.ts",
     "seed:zones": "tsx src/seeds/b2cZones.ts",
     "seed:couriers": "tsx src/seeds/couriers.ts",
+    "seed:production-catalog": "tsx src/seeds/seedProductionCourierCatalog.ts",
     "seed:couriers-dtdc": "tsx src/seeds/seedDtdcCouriers.ts",
     "seed:couriers-nimbuspost": "tsx src/seeds/seedNimbuspostCouriers.ts",
     "sync:nimbuspost-courier-status": "tsx src/seeds/syncNimbuspostCourierStatus.ts",

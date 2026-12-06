@@ -71,16 +71,18 @@ interface CourierCounts {
 async function getCourierCountsMap(): Promise<Record<string, CourierCounts>> {
   const rows = await db
     .select({
-      serviceProvider: couriers.serviceProvider,
+      serviceProviderId: sql<string | null>`${couriers.metaData}->>'serviceProviderId'`,
       total: count(),
       enabled: sql<number>`sum(case when ${couriers.isEnabled} then 1 else 0 end)::int`,
     })
     .from(couriers)
-    .groupBy(couriers.serviceProvider);
+    .groupBy(sql`${couriers.metaData}->>'serviceProviderId'`);
 
   const map: Record<string, CourierCounts> = {};
   for (const row of rows) {
-    map[row.serviceProvider] = { total: row.total, enabled: Number(row.enabled) };
+    if (row.serviceProviderId) {
+      map[row.serviceProviderId] = { total: row.total, enabled: Number(row.enabled) };
+    }
   }
   return map;
 }
@@ -190,7 +192,7 @@ export async function listProviders(opts?: {
   // Paginate
   const paginatedDocs = filteredDocs.slice(skip, skip + limit);
   const providers = paginatedDocs.map((doc) => {
-    const counts = countsMap[doc.serviceProvider] ?? { total: 0, enabled: 0 };
+    const counts = countsMap[doc.id] ?? { total: 0, enabled: 0 };
     return toListItem(doc, counts);
   });
 
