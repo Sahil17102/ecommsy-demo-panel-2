@@ -119,6 +119,18 @@ export async function ensureDtdcCouriers() {
     .from(couriers)
     .where(eq(couriers.serviceProvider, "dtdc"));
   if ((row?.value ?? 0) > 0) return;
+  // A fresh isolated demo may not have DTDC credentials yet. Keep the API
+  // available so admins can configure a provider later instead of crashing
+  // the whole server during boot.
+  const [account] = await db
+    .select({ id: serviceProviders.id })
+    .from(serviceProviders)
+    .where(and(eq(serviceProviders.slug, "dtdc"), eq(serviceProviders.isActive, true)))
+    .limit(1);
+  if (!account) {
+    logger.warn(`${TAG} No active DTDC account; skipping courier seed`);
+    return;
+  }
   await seedDtdcCatalog(false);
 }
 
