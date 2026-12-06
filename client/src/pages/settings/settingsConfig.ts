@@ -9,7 +9,7 @@ import {
   CreditCard,
   Tag,
   Code2,
-  // Link2,
+  Link2,
   // ListOrdered,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
@@ -94,6 +94,17 @@ export const settingsSections: SettingsSection[] = [
         description: "Configure your label fields with a live preview",
         icon: Tag,
         href: "/settings/label-configuration",
+      },
+    ],
+  },
+  {
+    title: "Connected Channels",
+    items: [
+      {
+        title: "Manage Channels",
+        description: "Connect Shopify and sync orders automatically",
+        icon: Link2,
+        href: "/settings/manage-channels",
       },
     ],
   },

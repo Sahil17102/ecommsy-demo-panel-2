@@ -21,6 +21,7 @@ import BankDetailsPage from "./pages/settings/bank-details";
 import BillingPreferencesPage from "./pages/settings/billing-preferences";
 import UserManagementPage from "./pages/settings/user-management";
 import ApiIntegrationPage from "./pages/settings/api-integration";
+import ManageChannelsPage from "./pages/settings/manage-channels";
 import ChangePasswordPage from "./pages/settings/change-password";
 import { WalletPage } from "./pages/WalletPage";
 import { NdrPage } from "./pages/NdrPage";
@@ -94,7 +95,7 @@ function App() {
         <Route path="/settings/change-password" element={<ChangePasswordPage />} />
         <Route path="/settings/user-management" element={<UserManagementPage />} />
         <Route path="/settings/invoice-preferences" element={<ComingSoon title="Invoice Preferences" />} />
-        <Route path="/settings/manage-channels" element={<ComingSoon title="Manage Channels" />} />
+        <Route path="/settings/manage-channels" element={<ManageChannelsPage />} />
         <Route path="/settings/courier-priority" element={<ComingSoon title="Courier Priority" />} />
         <Route path="/settings/api-integration" element={<ApiIntegrationPage />} />
         <Route path="/notifications" element={<NotificationsPage />} />

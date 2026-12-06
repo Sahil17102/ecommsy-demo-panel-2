@@ -45,6 +45,7 @@ const errMsg = (err: unknown, fallback: string) =>
   (err as { message?: string })?.message ?? fallback;
 
 export default function ApiIntegrationPage() {
+  const apiDocsUrl = `${String(import.meta.env.VITE_API_URL || "/api").replace(/\/api\/?$/, "")}/api-docs`;
   return (
     <div className="mx-auto max-w-5xl space-y-6">
       {/* Header */}
@@ -68,7 +69,7 @@ export default function ApiIntegrationPage() {
           </div>
         </div>
         <a
-          href="/api-docs"
+          href={apiDocsUrl}
           target="_blank"
           rel="noreferrer"
           className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:underline"
@@ -78,14 +79,13 @@ export default function ApiIntegrationPage() {
         </a>
       </div>
 
-      <ShopifySection />
       <ApiKeysSection />
       <WebhooksSection />
     </div>
   );
 }
 
-function ShopifySection() {
+export function ShopifySection() {
   const { data: connection, isLoading } = useShopifyConnection();
   const connect = useConnectShopify();
   const sync = useSyncShopify();

@@ -1,7 +1,8 @@
 import dotenv from "dotenv";
-import { and, eq, inArray, ne } from "drizzle-orm";
+import { pathToFileURL } from "node:url";
+import { and, count, eq } from "drizzle-orm";
 import { connectDB, disconnectDB, db } from "../config/db.js";
-import { couriers } from "../db/schema.js";
+import { couriers, serviceProviders } from "../db/schema.js";
 import logger from "../config/logger.js";
 
 dotenv.config();
@@ -88,25 +89,20 @@ const courierDefs = [
   shipex("Shadowfax Surface 5KG", "Shadowfax", "Domestic (Surface)"),
 ];
 
-async function seed() {
-  await connectDB();
-  logger.info("Connected to Postgres for courier seeding");
-
-  // Remove old couriers not in the new list (by name + serviceProvider combo)
-  const validKeys = new Set(courierDefs.map((c) => `${c.name}::${c.serviceProvider}`));
-  const allExisting = await db.select().from(couriers);
-  const toRemove = allExisting.filter(
-    (c) =>
-      !validKeys.has(`${c.name}::${c.serviceProvider}`) &&
-      c.serviceProvider !== "xpressbees" &&
-      c.serviceProvider !== "dtdc",
-  );
-  if (toRemove.length > 0) {
-    await db.delete(couriers).where(inArray(couriers.id, toRemove.map((c) => c.id)));
-    logger.info(`Removed ${toRemove.length} old courier(s): ${toRemove.map((c) => c.name).join(", ")}`);
+async function upsertCourierCatalog() {
+  const accounts = await db.select().from(serviceProviders);
+  const accountBySlug = new Map<string, (typeof accounts)[number]>();
+  for (const account of accounts) {
+    if (!accountBySlug.has(account.slug)) accountBySlug.set(account.slug, account);
   }
 
   for (const c of courierDefs) {
+    const account = accountBySlug.get(c.serviceProvider);
+    if (!account) {
+      logger.warn(`Skipping ${c.name}: no service-provider account for ${c.serviceProvider}`);
+      continue;
+    }
+    const metaData = { ...c.metaData, serviceProviderId: account.id };
     const existing = await db.query.couriers.findFirst({
       where: and(eq(couriers.name, c.name), eq(couriers.serviceProvider, c.serviceProvider)),
     });
@@ -119,24 +115,36 @@ async function seed() {
           businessType: c.businessType,
           isEnabled: c.isEnabled,
           logo: c.logo,
-          metaData: c.metaData,
+          metaData,
           updatedAt: new Date(),
         })
         .where(eq(couriers.id, existing.id));
     } else {
-      await db.insert(couriers).values(c);
+      await db.insert(couriers).values({ ...c, metaData });
     }
     logger.info(`Seeded courier: ${c.name} (${c.serviceProvider})`);
   }
 
-  // suppress unused-import noise
-  void ne;
-
   logger.info(`Courier seeding complete — ${courierDefs.length} couriers`);
+}
+
+/** Populate a fresh install without changing an existing courier catalog. */
+export async function ensureCouriers() {
+  const [row] = await db.select({ value: count() }).from(couriers);
+  if ((row?.value ?? 0) > 0) return;
+  await upsertCourierCatalog();
+}
+
+async function seed() {
+  await connectDB();
+  logger.info("Connected to Postgres for courier seeding");
+  await upsertCourierCatalog();
   await disconnectDB();
 }
 
-seed().catch((err) => {
-  logger.error("Courier seeding failed", err);
-  process.exit(1);
-});
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  seed().catch((err) => {
+    logger.error("Courier seeding failed", err);
+    process.exit(1);
+  });
+}

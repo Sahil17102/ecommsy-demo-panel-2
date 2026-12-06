@@ -1,4 +1,6 @@
 import dotenv from "dotenv";
+import { pathToFileURL } from "node:url";
+import { count } from "drizzle-orm";
 import { connectDB, disconnectDB, db } from "../config/db.js";
 import { b2cZones } from "../db/schema.js";
 import logger from "../config/logger.js";
@@ -14,10 +16,7 @@ const zones = [
   { name: "Special Zone", code: "SPECIAL_ZONE", description: "Origin or destination is in a special zone (e.g. remote/restricted areas)" },
 ];
 
-async function seed() {
-  await connectDB();
-  logger.info("Connected to Postgres for B2C zone seeding");
-
+async function upsertZones() {
   for (const z of zones) {
     const now = new Date();
     await db
@@ -31,10 +30,24 @@ async function seed() {
   }
 
   logger.info(`B2C zone seeding complete — ${zones.length} zones`);
+}
+
+export async function ensureB2cZones() {
+  const [row] = await db.select({ value: count() }).from(b2cZones);
+  if ((row?.value ?? 0) > 0) return;
+  await upsertZones();
+}
+
+async function seed() {
+  await connectDB();
+  logger.info("Connected to Postgres for B2C zone seeding");
+  await upsertZones();
   await disconnectDB();
 }
 
-seed().catch((err) => {
-  logger.error("B2C zone seeding failed", err);
-  process.exit(1);
-});
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  seed().catch((err) => {
+    logger.error("B2C zone seeding failed", err);
+    process.exit(1);
+  });
+}
