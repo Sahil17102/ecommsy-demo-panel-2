@@ -2,7 +2,6 @@ import { Routes, Route, Navigate } from "react-router-dom";
 import { ProtectedRoute } from "./components/auth/ProtectedRoute";
 import { OnboardingRoute } from "./components/auth/OnboardingRoute";
 import { DashboardLayout } from "./components/dashboard/DashboardLayout";
-import { LandingPage } from "./pages/LandingPage";
 import { SignUpPage } from "./pages/SignUpPage";
 import { SellerHomePage } from "./pages/SellerHomePage";
 import { DashboardPage } from "./pages/DashboardPage";
@@ -50,8 +49,8 @@ function App() {
         }
       />
 
-      {/* Public marketing site (Searchcraft landing) */}
-      <Route path="/" element={<LandingPage />} />
+      {/* No marketing landing page: the client URL opens authentication. */}
+      <Route path="/" element={<Navigate to="/signup" replace />} />
 
       {/* Protected app — no /dashboard prefix */}
       <Route
