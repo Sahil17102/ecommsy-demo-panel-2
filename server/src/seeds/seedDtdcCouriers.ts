@@ -1,5 +1,6 @@
 import dotenv from "dotenv";
-import { and, eq, inArray } from "drizzle-orm";
+import { pathToFileURL } from "node:url";
+import { and, count, eq, inArray } from "drizzle-orm";
 import { connectDB, disconnectDB, db } from "../config/db.js";
 import { b2cPricing, b2cZones, couriers, serviceProviders } from "../db/schema.js";
 import logger from "../config/logger.js";
@@ -18,10 +19,7 @@ const TAG = "[SeedDtdcCouriers]";
 type CredentialBlock = { values?: Record<string, string> };
 type SpCredentials = { b2c?: CredentialBlock; b2b?: CredentialBlock } | null;
 
-async function seed() {
-  await connectDB();
-  logger.info(`${TAG} Connected to Postgres`);
-
+async function seedDtdcCatalog(replaceExisting: boolean) {
   // ── 1. Load active DTDC service-provider rows (one per customer account) ──
   const accounts = await db
     .select()
@@ -47,7 +45,7 @@ async function seed() {
     .select()
     .from(couriers)
     .where(eq(couriers.serviceProvider, "dtdc"));
-  if (oldCouriers.length > 0) {
+  if (replaceExisting && oldCouriers.length > 0) {
     const oldIds = oldCouriers.map((c) => c.id);
     const pricingDeleted = await db
       .delete(b2cPricing)
@@ -112,10 +110,28 @@ async function seed() {
   logger.info(
     `${TAG} Done — ${courierCount} courier(s) and ${pricingCount} pricing row(s) across ${accounts.length} account(s)`,
   );
+}
+
+/** Add the account-bound DTDC services on a fresh installation only. */
+export async function ensureDtdcCouriers() {
+  const [row] = await db
+    .select({ value: count() })
+    .from(couriers)
+    .where(eq(couriers.serviceProvider, "dtdc"));
+  if ((row?.value ?? 0) > 0) return;
+  await seedDtdcCatalog(false);
+}
+
+async function seed() {
+  await connectDB();
+  logger.info(`${TAG} Connected to Postgres`);
+  await seedDtdcCatalog(true);
   await disconnectDB();
 }
 
-seed().catch((err) => {
-  logger.error(`${TAG} Seed failed`, err);
-  process.exit(1);
-});
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  seed().catch((err) => {
+    logger.error(`${TAG} Seed failed`, err);
+    process.exit(1);
+  });
+}

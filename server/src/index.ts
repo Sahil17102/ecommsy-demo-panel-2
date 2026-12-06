@@ -15,6 +15,7 @@ import { seedAdminRolePresets } from "./seeds/rolePresets.js";
 import { ensureServiceProviders } from "./seeds/serviceProviders.js";
 import { ensureCouriers } from "./seeds/couriers.js";
 import { ensureB2cZones } from "./seeds/b2cZones.js";
+import { ensureDtdcCouriers } from "./seeds/seedDtdcCouriers.js";
 import { seedPlans } from "./services/plan.js";
 import { startAllCrons } from "./cron/index.js";
 import { initRealtime } from "./services/realtime.js";
@@ -74,6 +75,7 @@ async function start() {
   await ensureServiceProviders();
   await ensureCouriers();
   await ensureB2cZones();
+  await ensureDtdcCouriers();
   await seedAdminUser();
   await seedAdminRolePresets();
   await seedPlans();
